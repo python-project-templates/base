@@ -18,7 +18,7 @@ One selector chooses a template:
 
 - `Python / Pure` generates a pure Python package from `python/pure/`.
 - `Python / Cython` generates a Python package with compiled `.py` and `.pyx` modules from `python/cython/`.
-- `Python / C++` generates a Python/C++ package with pybind11 bindings or standalone C++ code from `python/cpp/`. With `add_c_abi`, it also builds a C ABI library that the extension links against and wheels ship with its header.
+- `Python / C++` generates a Python/C++ package with Python bindings or standalone C++ code from `python/cpp/`. With `add_c_abi`, it also builds a C ABI library that the extension links against and wheels ship with its header.
 - `Python / JavaScript` generates a Python package with a self-contained JavaScript frontend from `python/js/`.
 - `Python / Rust` generates a Python package with Rust bindings via PyO3 from `python/rust/`. With `add_c_abi`, it also builds a C ABI library that the extension links against and wheels ship with its header.
 - `Python / Jupyter Widget` generates a Python package with a Jupyter extension from `python/jupyter/`.
@@ -29,3 +29,5 @@ One selector chooses a template:
 - `JavaScript / Site / React` generates a React site with Vite, Vitest, and Playwright from `javascript/site-react/`.
 - `JavaScript / Site / SvelteKit` generates a SvelteKit site with static or Node deployment from `javascript/site-sveltekit/`.
 - `JavaScript / Site / Web Awesome` generates a Vite and TypeScript site using Web Awesome components from `javascript/site-webawesome/`.
+
+For the Rust and C++ templates, including their WebAssembly variants, `use_abi3` selects the native Python wheel ABI. Rust defaults to ABI3. C++ defaults to version-specific pybind11 wheels and uses nanobind for ABI3 (Python 3.12+). ABI3 builds one wheel per platform at `python_version_primary`. Version-specific builds produce a wheel for each CPython minor from that version through 3.14. Pyodide builds target their own runtime.

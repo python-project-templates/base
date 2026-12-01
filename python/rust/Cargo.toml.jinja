@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 {{ module }} = { path = "./rust", version = "*"{% if add_c_abi %}, optional = true{% endif %} }
-pyo3 = { version = "0.30.1", features = ["abi3", "multiple-pymethods"] }
+pyo3 = { version = "0.30.1", features = [{% if use_abi3 %}"abi3", {% endif %}"multiple-pymethods"] }
 {% if add_c_abi %}
 [features]
 default = ["direct"]

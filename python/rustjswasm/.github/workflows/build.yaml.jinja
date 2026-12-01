@@ -25,39 +25,13 @@ permissions:
 
 jobs:
   build:
-    name: build ({% raw %}${{ matrix.name }}{% endraw %})
-    runs-on: {% raw %}${{ matrix.os }}{% endraw %}
+    name: build ({% raw %}${{ matrix.platform.name }}-${{ matrix.python.version }}{% endraw %})
+    runs-on: {% raw %}${{ matrix.platform.os }}{% endraw %}
 
-    strategy:
-      matrix:
-        include:
-          - name: ubuntu-24.04
-            dist_path: dist
-            os: ubuntu-24.04
-            python: "{{ python_version_primary }}"
-            target: native
-          - name: ubuntu-24.04-arm
-            dist_path: dist
-            os: ubuntu-24.04-arm
-            python: "{{ python_version_primary }}"
-            target: native
-          - name: macos-26
-            dist_path: dist
-            os: macos-26
-            python: "{{ python_version_primary }}"
-            target: native
-          - name: windows-2025
-            dist_path: dist
-            os: windows-2025
-            python: "{{ python_version_primary }}"
-            target: native
-          {% if add_pyodide -%}
-          - name: pyodide
-            dist_path: dist/pyodide
-            os: ubuntu-24.04
-            python: "3.14"
-            target: pyodide
-          {% endif %}
+{% include 'native-wheel-matrix.yaml.jinja' %}
+
+    env:
+      CIBW_BUILD: {% raw %}"${{ matrix.python.cibuildwheel }}-*"{% endraw %}
 
     steps:
       - name: Checkout
@@ -68,7 +42,7 @@ jobs:
       - name: Setup Python
         uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
-          version: {% raw %}${{ matrix.python }}{% endraw %}
+          version: {% raw %}${{ matrix.python.version }}{% endraw %}
 
       - name: Setup Rust
         uses: actions-ext/rust/setup@af6343171cd1a86c4183da96de7eb96e15599662
@@ -85,11 +59,11 @@ jobs:
 
       - name: Lint
         run: make lint
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04'
 
       - name: Checks
         run: make checks
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04'
 
       - name: Build
         run: make build
@@ -106,15 +80,15 @@ jobs:
       - name: Upload test results (Python)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: {% raw %}test-results-${{ matrix.name }}{% endraw %}
+          name: {% raw %}test-results-${{ matrix.platform.name }}-${{ matrix.python.version }}{% endraw %}
           path: '**/junit.xml'
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04'
 
       - name: Publish test results
         uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f  # v2.26.0
         with:
           files: '**/junit.xml'
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04'
 
       - name: Upload coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
@@ -132,14 +106,12 @@ jobs:
       - name: Build distributions (Linux x86_64)
         run: |
           rm -rf dist
-          make dist-rs
-          make dist-py-sdist
           make dist-py-wheel
           make dist-check
         shell: bash
         env:
           CIBW_ARCHS_LINUX: native
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04'
 
       - name: Build distributions (Linux ARM64)
         run: |
@@ -149,7 +121,7 @@ jobs:
         shell: bash
         env:
           CIBW_ARCHS_LINUX: native
-        if: matrix.name == 'ubuntu-24.04-arm'
+        if: matrix.platform.name == 'ubuntu-24.04-arm'
 
       - name: Build distributions (macOS/Windows)
         run: |
@@ -161,6 +133,13 @@ jobs:
           CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0
         if: matrix.target == 'native' && runner.os != 'Linux'
 
+      - name: Build source distributions
+        run: |
+          make dist-rs
+          make dist-py-sdist
+          make dist-check
+        if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
+
       - name: Test wheel
         uses: actions-ext/python/test-wheel@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
@@ -171,10 +150,10 @@ jobs:
         uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           module: {{module}}
-        if: matrix.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
 
       - name: Upload distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: {% raw %}dist-${{ matrix.name }}{% endraw %}
+          name: {% raw %}dist-${{ matrix.platform.name }}-${{ matrix.python.version }}{% endraw %}
           path: {% raw %}${{ matrix.dist_path }}{% endraw %}

@@ -136,3 +136,26 @@ jobs:
         env:
           HATCH_BUILD_NO_HOOKS: '1'
         if: matrix.template == 'cpp' || matrix.template == 'cpp-capi' || matrix.template == 'cppjswasm' || matrix.template == 'cppjswasm-capi' || matrix.template == 'rust' || matrix.template == 'rust-capi' || matrix.template == 'rustjswasm'
+
+      - name: Test alternate native wheel ABI
+        if: startsWith(matrix.template, 'cpp') || startsWith(matrix.template, 'rust')
+        shell: bash
+        env:
+          TEMPLATE: ${{ matrix.template }}
+          SKIP_HATCH_JS: '1'
+        run: |
+          if [[ "$TEMPLATE" == cpp* ]]; then
+            abi3=true
+            tag=abi3
+            test_python=3.13
+          else
+            abi3=false
+            tag=cp312
+            test_python=3.12
+          fi
+          project="$RUNNER_TEMP/abi-test"
+          copier copy --defaults --vcs-ref=HEAD . "$project" --data-file "examples/$TEMPLATE.yaml" \
+            -d project_name=abi_test -d python_version_primary=3.12 -d use_abi3="$abi3" -d add_vcpkg=false
+          uv build --python 3.12 "$project"
+          wheel=("$project"/dist/*-cp312-"$tag"-*.whl)
+          uv run --isolated --no-project --python "$test_python" --with "${wheel[0]}" --with pytest pytest --pyargs abi_test

@@ -110,7 +110,7 @@ search = 'version = "{current_version}"'
 replace = 'version = "{new_version}"'
 
 [tool.cibuildwheel]
-build = "cp{{ python_version_primary.replace('.', '') }}-*"
+build = "{% for version in native_python_versions %}cp{{ version.replace('.', '') }}-*{{ ' ' if not loop.last }}{% endfor %}"
 test-command = "pytest -vvv {project}/{{ module }}/tests"
 test-extras = "develop"
 
@@ -174,7 +174,7 @@ targets = [
 [tool.hatch.build.hooks.hatch-rs]
 env = { PYO3_BUILD_EXTENSION_MODULE = "1" }
 verbose = true
-abi3 = true
+abi3 = {{ use_abi3 | lower }}
 module = "{{ module }}"
 path = "."
 

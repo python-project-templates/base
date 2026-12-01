@@ -3,6 +3,7 @@ _answers_file: .copier-answers.yaml
 _exclude:
     - name-slug.jinja
     - module-slug.jinja
+    - native-wheel-matrix.yaml.jinja
 
 project_name:
     type: str
@@ -87,20 +88,35 @@ add_c_abi:
   help: Build a C ABI library that the Python extension links against
   when: "{{ add_extension in ['cpp', 'cppjswasm', 'rust'] }}"
 
+use_abi3:
+  type: bool
+  default: "{{ add_extension in ['rust', 'rustjswasm'] }}"
+  help: Build native wheels for the CPython stable ABI (C++ uses nanobind and requires Python 3.12+)
+  when: "{{ add_extension in ['cpp', 'cppjswasm', 'rust', 'rustjswasm'] }}"
+
 python_version_primary:
   type: str
-  default: 3.11
+  default: "{{ '3.12' if use_abi3 and add_extension in ['cpp', 'cppjswasm'] else '3.11' }}"
   choices:
     "3.10":
       value: "3.10"
+      validator: "{% if use_abi3 and add_extension in ['cpp', 'cppjswasm'] %}C++ ABI3 requires Python 3.12 or newer{% endif %}"
     "3.11":
       value: "3.11"
+      validator: "{% if use_abi3 and add_extension in ['cpp', 'cppjswasm'] %}C++ ABI3 requires Python 3.12 or newer{% endif %}"
     "3.12":
       value: "3.12"
     "3.13":
       value: "3.13"
   help: Primary version of Python to use in CI/CD
   when: "{{ add_extension not in ['uitk-svelte', 'uitk-webawesome', 'site-react', 'site-sveltekit', 'site-webawesome'] }}"
+
+native_python_versions:
+  type: yaml
+  default: >-
+    {{ [python_version_primary] if use_abi3 else
+       ['3.10', '3.11', '3.12', '3.13', '3.14'] | select('ge', python_version_primary) | list }}
+  when: false
 
 add_docs:
   type: bool

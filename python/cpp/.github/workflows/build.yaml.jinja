@@ -28,50 +28,7 @@ jobs:
     name: build ({% raw %}${{ matrix.platform.name }}-${{ matrix.python.version }}{% endraw %})
     runs-on: {% raw %}${{ matrix.platform.os }}{% endraw %}
 
-    strategy:
-      matrix:
-        platform:
-          - name: ubuntu-24.04
-            os: ubuntu-24.04
-          - name: ubuntu-24.04-arm
-            os: ubuntu-24.04-arm
-          - name: macos-26
-            os: macos-26
-          - name: windows-2025
-            os: windows-2025
-        python:
-          {% if python_version_primary == "3.10" -%}
-          - version: "3.10"
-            cibuildwheel: "cp310"
-            primary: true
-          {% endif -%}
-          {% if python_version_primary in ["3.10", "3.11"] -%}
-          - version: "3.11"
-            cibuildwheel: "cp311"
-            primary: {{ (python_version_primary == "3.11") | lower }}
-          {% endif -%}
-          {% if python_version_primary in ["3.10", "3.11", "3.12"] -%}
-          - version: "3.12"
-            cibuildwheel: "cp312"
-            primary: {{ (python_version_primary == "3.12") | lower }}
-          {% endif -%}
-          - version: "3.13"
-            cibuildwheel: "cp313"
-            primary: {{ (python_version_primary == "3.13") | lower }}
-        include:
-          - target: native
-            dist_path: dist
-          {% if add_pyodide -%}
-          - platform:
-              name: pyodide
-              os: ubuntu-24.04
-            python:
-              version: "3.14"
-              cibuildwheel: "cp314"
-              primary: false
-            target: pyodide
-            dist_path: dist/pyodide
-          {% endif %}
+{% include 'native-wheel-matrix.yaml.jinja' %}
 
     steps:
       - name: Checkout
@@ -138,7 +95,6 @@ jobs:
       - name: Build distributions (Linux x86_64)
         run: |
           rm -rf dist
-          make dist-py-sdist
           make dist-py-wheel
           make dist-check
         env:
@@ -175,6 +131,12 @@ jobs:
           CIBW_BUILD: {% raw %}"${{ matrix.python.cibuildwheel }}-win_amd64"{% endraw %}
         if: matrix.platform.name == 'windows-2025'
 
+      - name: Build source distributions
+        run: |
+          make dist-py-sdist
+          make dist-check
+        if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
+
       - name: Test wheel
         uses: actions-ext/python/test-wheel@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
@@ -185,7 +147,7 @@ jobs:
         uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
           module: {{module}}
-        if: matrix.platform.name == 'ubuntu-24.04'
+        if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
 
       - name: Upload distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
