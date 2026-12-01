@@ -5,7 +5,7 @@ requirements:  ## install required dev dependencies
 	rustup component add clippy
 	cargo install --locked cargo-nextest
 	cargo install --locked cargo-llvm-cov
-	cargo install --locked wasm-bindgen-cli --version 0.2.129
+	cargo install --locked wasm-bindgen-cli --version 0.2.130
 	rustup target add wasm32-unknown-unknown
 
 develop: requirements  ## install required dev dependencies
