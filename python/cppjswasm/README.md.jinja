@@ -14,7 +14,7 @@
 
 `cpp/{{ project_name_formatted }}` builds `lib{{ module }}`, a C ABI over the C++ code, declared in
 `{{ module }}/include/{{ module }}/{{ module }}.h`. Wheels ship the library under `{{ module }}/lib` and
-the header under `{{ module }}/include/{{ module }}`, and the pybind11 extension in `cpp/python` links
+the header under `{{ module }}/include/{{ module }}`, and the Python extension in `cpp/python` links
 against the library. The JavaScript build compiles the C++ sources with Emscripten and does not
 use the C ABI. The tests compile a C program against the installed package. Other
 projects build against the installed wheel with `{{ module }}.get_include()`,

@@ -1,0 +1,31 @@
+    strategy:
+      matrix:
+        platform:
+          - name: ubuntu-24.04
+            os: ubuntu-24.04
+          - name: ubuntu-24.04-arm
+            os: ubuntu-24.04-arm
+          - name: macos-26
+            os: macos-26
+          - name: windows-2025
+            os: windows-2025
+        python:
+          {%- for version in native_python_versions %}
+          - version: "{{ version }}"
+            cibuildwheel: "cp{{ version.replace('.', '') }}"
+            primary: {{ (version == python_version_primary) | lower }}
+          {%- endfor %}
+        include:
+          - target: native
+            dist_path: dist
+          {%- if add_pyodide %}
+          - platform:
+              name: pyodide
+              os: ubuntu-24.04
+            python:
+              version: "3.14"
+              cibuildwheel: "cp314"
+              primary: false
+            target: pyodide
+            dist_path: dist/pyodide
+          {%- endif %}

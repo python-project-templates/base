@@ -2,7 +2,7 @@
 requires = [
     "hatchling",
     "hatch-cpp{% if add_c_abi %}>=0.6.0{% elif add_pyodide %}>=0.5.0{% endif %}",
-    "pybind11",
+    "{{ 'nanobind' if use_abi3 else 'pybind11' }}",
 ]
 build-backend = "hatchling.build"
 
@@ -51,7 +51,7 @@ develop = [
     "mdformat",
     "mdformat-myst",
     "mdformat-tables>=1",
-    "pybind11",
+    "{{ 'nanobind' if use_abi3 else 'pybind11' }}",
     "pytest",
     "pytest-cov",
     "ruff",
@@ -89,7 +89,7 @@ search = "VERSION {current_version}"
 replace = "VERSION {new_version}"
 {% endif %}
 [tool.cibuildwheel]
-build = "{% if python_version_primary == '3.10' %}cp310-* {% endif %}{% if python_version_primary in ['3.10', '3.11'] %}cp311-* {% endif %}{% if python_version_primary in ['3.10', '3.11', '3.12'] %}cp312-* {% endif %}cp313-*"
+build = "{% for version in native_python_versions %}cp{{ version.replace('.', '') }}-*{{ ' ' if not loop.last }}{% endfor %}"
 test-command = "pytest -vvv {project}/{{ module }}/tests"
 test-extras = "develop"
 
@@ -158,20 +158,27 @@ extra-compile-args-darwin = ["-fvisibility=hidden"]
 expected-headers = ["{{ module }}/include/{{ module }}/{{ module }}.h"]
 header-symbol-prefix = "{{ module }}_"
 expected-abi-strings = ["{{ module | upper }}_ABI_VERSION 1"]
-
-# The pybind11 extension, linked against the library by default (library-source = bundled).
-[[tool.hatch.build.hooks.hatch-cpp.libraries]]
-name = "{{ module }}/extension"
-sources = ["cpp/python/extension.cpp"]
-include-dirs = ["{{ module }}/include"]
-binding = "pybind11"
-depends = ["{{ module }}/lib/lib{{ module }}"]
-{%- else %}
-libraries = [
-    {name = "{{ module }}/extension", sources = ["cpp/{{ project_name_formatted }}/extension.cpp"], include-dirs = ["cpp"], binding="pybind11"}
-]
 {%- endif %}
 
+[[tool.hatch.build.hooks.hatch-cpp.libraries]]
+name = "{{ module }}/extension"
+binding = "{{ 'nanobind' if use_abi3 else 'pybind11' }}"
+{% if use_abi3 -%}
+py-limited-api = "cp{{ python_version_primary.replace('.', '') }}"
+{% endif -%}
+{% if add_c_abi -%}
+sources = ["cpp/python/extension.cpp"]
+include-dirs = ["{{ module }}/include"]
+depends = ["{{ module }}/lib/lib{{ module }}"]
+{%- else %}
+sources = ["cpp/{{ project_name_formatted }}/extension.cpp"]
+include-dirs = ["cpp"]
+{%- endif %}
+
+{% if use_abi3 -%}
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "cpp/abi3_wheel.py"
+{% endif %}
 [tool.hatch.build.targets.sdist]
 exclude = ["*.dll", "*.dylib", "*.so", "*.pyd"]
 packages = [

@@ -1,0 +1,15 @@
+#pragma once
+{% if use_abi3 -%}
+#include <nanobind/nanobind.h>
+{% else -%}
+#include <pybind11/pybind11.h>
+{% endif %}
+namespace py = {{ "nanobind" if use_abi3 else "pybind11" }};
+
+int add(int i, int j);
+
+{{ "NB_MODULE" if use_abi3 else "PYBIND11_MODULE" }}(extension, m) {
+  m.doc() = "{{ "nanobind" if use_abi3 else "pybind11" }} example plugin";
+
+  m.def("add", &add, "A function that adds two numbers");
+}
