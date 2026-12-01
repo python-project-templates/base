@@ -70,7 +70,7 @@ jobs:
           version: {% raw %}${{ matrix.python.version }}{% endraw %}
 
       - name: Setup compiler
-        uses: actions-ext/cpp/setup@7de57593fbcba72d513072bfb4b30b5a344aa547
+        uses: actions-ext/cpp/setup@af7848575f1ffbc73c596660554886c97580b4ad
         with:
           clang_format: 'false'
 
@@ -96,7 +96,7 @@ jobs:
         if: always()
 
       - name: Publish test results
-        uses: EnricoMi/publish-unit-test-result-action@7622c5bf3d112a72ab4fa3951c2aa5723d8ab92d  # v2.25.0
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f  # v2.26.0
         with:
           files: '**/junit.xml'
         if: matrix.platform == 'ubuntu-24.04' && matrix.python.primary && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
