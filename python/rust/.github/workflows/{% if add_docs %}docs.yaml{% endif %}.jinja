@@ -29,7 +29,7 @@ jobs:
       - name: Download distributions
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
-          pattern: dist-ubuntu-24.04
+          pattern: dist-ubuntu-24.04-{{python_version_primary}}
           merge-multiple: true
           path: dist
           run-id: {% raw %}${{ github.event.workflow_run.id }}{% endraw %}
