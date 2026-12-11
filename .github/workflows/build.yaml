@@ -76,7 +76,7 @@ jobs:
           printf 'fn main() {\n    println!("Hello, world!");\n}\n' > src/main.rs
 
       - name: Setup Python
-        uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/setup@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           version: '3.11'
 
@@ -93,7 +93,7 @@ jobs:
         if: matrix.template == 'cpp' || matrix.template == 'cpp-capi' || matrix.template == 'cppjswasm' || matrix.template == 'cppjswasm-capi'
 
       - name: Setup Node.js
-        uses: actions-ext/node/setup@fa3d2968f7a1d39cecd5d2062fe40c8ca5a0e6d5
+        uses: actions-ext/node/setup@a5bad9410656f6e9bc4f506269d33e827d0e8b58
         with:
           version: 24.x
           pnpm_version: 11.11.0
