@@ -122,13 +122,13 @@ skip = "*i686* *musllinux*"
 repair-wheel-command = "auditwheel repair --exclude 'lib{{ module }}_capi.so*' -w {dest_dir} {wheel}"
 {% endif %}
 [tool.cibuildwheel.macos]
-environment = {PATH="$HOME/.cargo/bin:$PATH", CARGO_TERM_COLOR="always", MACOS_DEPLOYMENT_TARGET=11.0}
+environment = {PATH="$HOME/.cargo/bin:$PATH", CARGO_TERM_COLOR="always", MACOSX_DEPLOYMENT_TARGET="11.0"}
 archs = "arm64"
 {% if add_c_abi -%}
 repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} --exclude {{ module }}_capi -w {dest_dir} -v {wheel}"
 {% endif %}
 [tool.cibuildwheel.windows]
-environment = {PATH="$UserProfile\\.cargo\bin;$PATH", CARGO_TERM_COLOR="always"}
+environment = {PATH="$UserProfile\\.cargo\\bin;$PATH", CARGO_TERM_COLOR="always"}
 skip = "*win32 *arm64"
 {% if add_c_abi -%}
 # The C ABI library ships inside the wheel; delvewheel must not look for it on PATH.
