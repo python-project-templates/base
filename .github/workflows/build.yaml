@@ -95,7 +95,7 @@ jobs:
       - name: Setup Node.js
         uses: actions-ext/node/setup@fa3d2968f7a1d39cecd5d2062fe40c8ca5a0e6d5
         with:
-          version: 22.x
+          version: 24.x
           pnpm_version: 11.11.0
           js_folder: "."
         if: matrix.template == 'js' || matrix.template == 'jupyter' || matrix.template == 'cppjswasm' || matrix.template == 'cppjswasm-capi' || matrix.template == 'rustjswasm' || matrix.template == 'uitk-svelte' || matrix.template == 'uitk-webawesome' || matrix.template == 'site-react' || matrix.template == 'site-sveltekit' || matrix.template == 'site-webawesome'

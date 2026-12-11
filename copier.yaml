@@ -98,9 +98,6 @@ python_version_primary:
   type: str
   default: "{{ '3.12' if use_abi3 and add_extension in ['cpp', 'cppjswasm'] else '3.11' }}"
   choices:
-    "3.10":
-      value: "3.10"
-      validator: "{% if use_abi3 and add_extension in ['cpp', 'cppjswasm'] %}C++ ABI3 requires Python 3.12 or newer{% endif %}"
     "3.11":
       value: "3.11"
       validator: "{% if use_abi3 and add_extension in ['cpp', 'cppjswasm'] %}C++ ABI3 requires Python 3.12 or newer{% endif %}"
@@ -115,7 +112,7 @@ native_python_versions:
   type: yaml
   default: >-
     {{ [python_version_primary] if use_abi3 else
-       ['3.10', '3.11', '3.12', '3.13', '3.14'] | select('ge', python_version_primary) | list }}
+       ['3.11', '3.12', '3.13', '3.14', '3.15'] | select('ge', python_version_primary) | list }}
   when: false
 
 add_docs:
