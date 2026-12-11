@@ -1,4 +1,5 @@
 ---
+add_benchmarks: true
 add_docs: true
 add_wiki: false
 add_extension: cython

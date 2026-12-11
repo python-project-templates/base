@@ -100,7 +100,11 @@ jobs:
         with:
           files: '**/junit.xml'
         if: matrix.platform == 'ubuntu-24.04' && matrix.python.primary && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-
+{% if add_benchmarks %}
+      # runs after the test results are published so the benchmark run cannot clobber junit.xml
+      - name: Benchmark
+        run: make benchmark-ci
+{% endif %}
       - name: Upload coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:

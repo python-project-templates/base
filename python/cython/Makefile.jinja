@@ -50,7 +50,27 @@ tests: test
 
 coverage:  ## run tests with coverage
 	python -m pytest {{ module }}/tests --cov={{ module }} --cov-report term-missing --cov-report xml
+{% if add_benchmarks %}
+##############
+# BENCHMARKS #
+##############
+.PHONY: benchmark benchmark-ci benchmark-list benchmark-publish benchmark-view
 
+benchmark:  ## run the full benchmark suite
+	python -m benched run
+
+benchmark-ci:  ## run the quick benchmark subset without timing it
+	python -m pytest {{ module }}/benchmarks --benchmark-disable -m "ci"
+
+benchmark-list:  ## list collected benchmarks
+	python -m benched list
+
+benchmark-publish:  ## generate website of benchmark results
+	python -m benched report --format html --output build/benchmarks
+
+benchmark-view: benchmark-publish  ## view website of benchmark results
+	python -m benched serve build/benchmarks --port 8000 --open
+{% endif %}
 show-version:  ## show current library version
 	@bump-my-version show current_version
 
