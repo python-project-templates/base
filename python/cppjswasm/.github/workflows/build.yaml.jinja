@@ -91,7 +91,11 @@ jobs:
         with:
           files: '**/junit.xml'
         if: matrix.platform.name == 'ubuntu-24.04'
-
+{% if add_benchmarks %}
+      # runs after the test results are published so the benchmark run cannot clobber junit.xml
+      - name: Benchmark
+        run: make benchmark-ci
+{% endif %}
       - name: Upload coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:

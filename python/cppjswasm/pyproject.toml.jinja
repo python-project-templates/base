@@ -43,7 +43,8 @@ dependencies = []
 
 [project.optional-dependencies]
 develop = [
-    "build",
+{% if add_benchmarks %}    "benched",
+{% endif %}    "build",
     "bump-my-version",
     "check-dist",
     "cibuildwheel",
@@ -56,7 +57,8 @@ develop = [
     "mdformat-myst",
     "mdformat-tables>=1",
     "pytest",
-    "pytest-cov",
+{% if add_benchmarks %}    "pytest-benchmark",
+{% endif %}    "pytest-cov",
     "ruff",
     "twine",
     "ty",
@@ -70,7 +72,10 @@ develop = [
 Repository = "https://github.com/{{ github }}/{{ project_name_formatted }}"
 Homepage = "https://github.com/{{ github }}/{{ project_name_formatted }}"
 
-[tool.bumpversion]
+{% if add_benchmarks %}[tool.benched]
+benchmark_paths = ["{{ module }}/benchmarks"]
+
+{% endif %}[tool.bumpversion]
 current_version = "0.1.0"
 commit = true
 tag = true
@@ -241,7 +246,11 @@ addopts = [
     "-vvv",
     "--junitxml=junit.xml",
 ]
-testpaths = "{{ module }}/tests"
+{% if add_benchmarks %}markers = [
+    "ci: benchmark cases small enough to run on every change",
+    "full: benchmark cases that only run in a full benchmark sweep",
+]
+{% endif %}testpaths = "{{ module }}/tests"
 
 [tool.ruff]
 line-length = 150

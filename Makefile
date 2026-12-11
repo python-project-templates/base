@@ -45,7 +45,7 @@ gen-cython:  ## regenerate the Cython template
 test-cython:  ## test the generated Cython project
 	git -C ../python-template-cython init
 	git -C ../python-template-cython add .
-	$(MAKE) -C ../python-template-cython develop lint checks coverage dist
+	$(MAKE) -C ../python-template-cython develop lint checks coverage benchmark-ci dist
 
 gen-cpp:  ## regenerate the c++ template from scratch
 	mkdir -p ../python-template-cpp && cd ../python-template-cpp && rm -rf ./* && rm -rf .copier-answers.yaml .gitignore .github .gitattributes
@@ -119,6 +119,7 @@ test-python:
 	cd ../python-template && make lint
 	cd ../python-template && make checks
 	cd ../python-template && make test
+	cd ../python-template && make benchmark-ci
 
 test-cpp:
 	cd ../python-template-cpp && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -126,6 +127,7 @@ test-cpp:
 	cd ../python-template-cpp && make lint
 	cd ../python-template-cpp && make checks
 	cd ../python-template-cpp && make test
+	cd ../python-template-cpp && make benchmark-ci
 
 test-cpp-capi:
 	cd ../python-template-cpp-capi && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -133,6 +135,7 @@ test-cpp-capi:
 	cd ../python-template-cpp-capi && make lint
 	cd ../python-template-cpp-capi && make checks
 	cd ../python-template-cpp-capi && make test
+	cd ../python-template-cpp-capi && make benchmark-ci
 
 test-js:
 	cd ../python-template-js && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -141,6 +144,7 @@ test-js:
 	cd ../python-template-js && make lint
 	cd ../python-template-js && make checks
 	cd ../python-template-js && make test
+	cd ../python-template-js && make benchmark-ci
 
 test-jupyter:
 	cd ../python-template-jupyter && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -149,6 +153,7 @@ test-jupyter:
 	cd ../python-template-jupyter && make lint
 	cd ../python-template-jupyter && make checks
 	cd ../python-template-jupyter && make test
+	cd ../python-template-jupyter && make benchmark-ci
 
 test-rust:
 	cd ../python-template-rust && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -157,6 +162,7 @@ test-rust:
 	cd ../python-template-rust && make lint
 	cd ../python-template-rust && make checks
 	cd ../python-template-rust && make test
+	cd ../python-template-rust && make benchmark-ci
 
 test-rust-capi:
 	cd ../python-template-rust-capi && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -165,6 +171,7 @@ test-rust-capi:
 	cd ../python-template-rust-capi && make lint
 	cd ../python-template-rust-capi && make checks
 	cd ../python-template-rust-capi && make test
+	cd ../python-template-rust-capi && make benchmark-ci
 
 test-rustjswasm:
 	cd ../python-template-rustjswasm && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -174,6 +181,7 @@ test-rustjswasm:
 	cd ../python-template-rustjswasm && make lint
 	cd ../python-template-rustjswasm && make checks
 	cd ../python-template-rustjswasm && make test
+	cd ../python-template-rustjswasm && make benchmark-ci
 
 test-cppjswasm:
 	cd ../python-template-cppjswasm && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -182,6 +190,7 @@ test-cppjswasm:
 	cd ../python-template-cppjswasm && make lint
 	cd ../python-template-cppjswasm && make checks
 	cd ../python-template-cppjswasm && make test
+	cd ../python-template-cppjswasm && make benchmark-ci
 
 test-cppjswasm-capi:
 	cd ../python-template-cppjswasm-capi && git config --global user.name "github-actions" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.c@example.com" && git init && git add . && git commit -m "initial commit"
@@ -190,6 +199,7 @@ test-cppjswasm-capi:
 	cd ../python-template-cppjswasm-capi && make lint
 	cd ../python-template-cppjswasm-capi && make checks
 	cd ../python-template-cppjswasm-capi && make test
+	cd ../python-template-cppjswasm-capi && make benchmark-ci
 
 test-uitk-svelte:
 	cd ../javascript-template-uitk-svelte && pnpm install

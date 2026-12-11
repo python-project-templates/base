@@ -130,6 +130,12 @@ add_wiki:
   help: Add documentation using GitHub wiki
   when: "{{ add_extension not in ['uitk-svelte', 'uitk-webawesome', 'site-react', 'site-sveltekit', 'site-webawesome'] }}"
 
+add_benchmarks:
+  type: bool
+  default: false
+  help: Add benchmarks using pytest-benchmark and benched
+  when: "{{ add_extension not in ['uitk-svelte', 'uitk-webawesome', 'site-react', 'site-sveltekit', 'site-webawesome'] }}"
+
 package_name:
   type: str
   help: What is the npm package name?

@@ -64,7 +64,11 @@ jobs:
         uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f  # v2.26.0
         with:
           files: '**/junit.xml'
-
+{% if add_benchmarks %}
+      # runs after the test results are published so the benchmark run cannot clobber junit.xml
+      - name: Benchmark
+        run: make benchmark-ci
+{% endif %}
       - name: Upload coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         with:
