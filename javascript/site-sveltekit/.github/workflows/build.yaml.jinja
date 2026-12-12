@@ -24,9 +24,9 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions-ext/node/setup@fa3d2968f7a1d39cecd5d2062fe40c8ca5a0e6d5
+        uses: actions-ext/node/setup@a5bad9410656f6e9bc4f506269d33e827d0e8b58
         with:
-          version: 22.x
+          version: 24.x
           js_folder: .
       - run: pnpm install
       - run: pnpm build

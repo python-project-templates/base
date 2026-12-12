@@ -36,17 +36,12 @@ jobs:
           - macos-26
           - windows-2025
         python:
-          {% if python_version_primary == "3.10" -%}
-          - version: "3.10"
-            cibuildwheel: "cp310"
-            primary: true
-          {% endif -%}
-          {% if python_version_primary in ["3.10", "3.11"] -%}
+          {% if python_version_primary == "3.11" -%}
           - version: "3.11"
             cibuildwheel: "cp311"
             primary: {{ (python_version_primary == "3.11") | lower }}
           {% endif -%}
-          {% if python_version_primary in ["3.10", "3.11", "3.12"] -%}
+          {% if python_version_primary in ["3.11", "3.12"] -%}
           - version: "3.12"
             cibuildwheel: "cp312"
             primary: {{ (python_version_primary == "3.12") | lower }}
@@ -57,6 +52,9 @@ jobs:
           - version: "3.14"
             cibuildwheel: "cp314"
             primary: false
+          - version: "3.15"
+            cibuildwheel: "cp315"
+            primary: false
 
     steps:
       - name: Checkout
@@ -65,7 +63,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions-ext/python/setup@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/setup@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           version: {% raw %}${{ matrix.python.version }}{% endraw %}
 
@@ -148,13 +146,13 @@ jobs:
         if: matrix.platform == 'windows-2025'
 
       - name: Test wheel
-        uses: actions-ext/python/test-wheel@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/test-wheel@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           module: {{module}}
         if: runner.os == 'Linux'
 
       - name: Test source distribution
-        uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
+        uses: actions-ext/python/test-sdist@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
         with:
           module: {{module}}
         if: matrix.platform == 'ubuntu-24.04'
