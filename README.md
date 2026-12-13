@@ -31,3 +31,5 @@ One selector chooses a template:
 - `JavaScript / Site / Web Awesome` generates a Vite and TypeScript site using Web Awesome components from `javascript/site-webawesome/`.
 
 For the Rust and C++ templates, including their WebAssembly variants, `use_abi3` selects the native Python wheel ABI. Rust defaults to ABI3. C++ defaults to version-specific pybind11 wheels and uses nanobind for ABI3 (Python 3.12+). ABI3 builds one wheel per platform at `python_version_primary`. Version-specific builds produce a wheel for each CPython minor from that version through 3.15. Pyodide builds target their own runtime.
+
+Python templates configure Dependabot's pip updates with `increase-if-necessary`, preserving lower bounds in ordinary `>=`/`<` ranges while updating upper bounds when needed. Exact pins, compatible-release constraints such as `~=`, and some development dependencies can still be bumped, so review dependency updates before merging. Dependabot does not currently support explicitly selecting `widen` for pip; see [dependabot/dependabot-core#15290](https://github.com/dependabot/dependabot-core/issues/15290).
