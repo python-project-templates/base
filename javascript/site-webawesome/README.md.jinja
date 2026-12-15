@@ -19,3 +19,10 @@ pnpm build
 ```
 
 The application uses [Web Awesome](https://webawesome.com/) components with Vite and TypeScript.
+{% if deploy_pages | default(false) %}
+## Deploy
+
+In **Settings → Pages**, set the publishing source to **GitHub Actions**. Successful pushes to
+`main` publish the site. To redeploy, run **Build Status** from the Actions tab with `main` selected.
+Set the Copier `site_url` answer to the public URL, including the repository path for a project site.
+{% endif -%}

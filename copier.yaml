@@ -173,3 +173,9 @@ site_adapter:
       value: node
   default: static
   when: "{{ add_extension == 'site-sveltekit' }}"
+
+deploy_pages:
+  type: bool
+  help: Publish the site to GitHub Pages after CI passes on main?
+  default: false
+  when: "{{ add_extension == 'site-webawesome' or (add_extension == 'site-sveltekit' and site_adapter == 'static') }}"
