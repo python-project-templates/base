@@ -1,3 +1,3 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({});
+export default defineConfig({% if deploy_pages | default(false) %}{ base: './' }{% else %}{}{% endif %});

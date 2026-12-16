@@ -1,6 +1,7 @@
 ---
 add_extension: site-sveltekit
 brand_name: Example
+deploy_pages: false
 github: example
 project_description: A fast, accessible SvelteKit website.
 project_name: example-site

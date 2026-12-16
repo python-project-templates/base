@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     sveltekit({
-      adapter: adapter({{ "{ fallback: '404.html', precompress: true, strict: true }" if site_adapter == 'static' else '' }}){% if site_adapter == 'static' %},
+{% if deploy_pages | default(false) and site_adapter == 'static' %}      paths: { base: (process.env.PAGES_BASE_PATH ?? '') as '' | `/${string}` },
+{% endif %}      adapter: adapter({{ "{ fallback: '404.html', precompress: true, strict: true }" if site_adapter == 'static' else '' }}){% if site_adapter == 'static' %},
       prerender: { entries: ['*'] }{% endif %}
     })
   ]

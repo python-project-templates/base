@@ -154,7 +154,7 @@ jobs:
             test_python=3.12
           fi
           project="$RUNNER_TEMP/abi-test"
-          copier copy --defaults --vcs-ref=HEAD . "$project" --data-file "examples/$TEMPLATE.yaml" \
+          copier copy --defaults --vcs-ref=$(git rev-parse HEAD) . "$project" --data-file "examples/$TEMPLATE.yaml" \
             -d project_name=abi_test -d python_version_primary=3.12 -d use_abi3="$abi3" -d add_vcpkg=false
           uv build --python 3.12 "$project"
           wheel=("$project"/dist/*-cp312-"$tag"-*.whl)

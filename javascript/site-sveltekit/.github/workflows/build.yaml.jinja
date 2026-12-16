@@ -1,3 +1,4 @@
+{% set pages = deploy_pages | default(false) and site_adapter == 'static' -%}
 name: Build Status
 
 on:
@@ -9,11 +10,12 @@ on:
 
 concurrency:
   group: {% raw %}${{ github.workflow }}-${{ github.ref }}{% endraw %}
-  cancel-in-progress: true
+  cancel-in-progress: {% if pages %}{% raw %}${{ github.ref != 'refs/heads/main' }}{% endraw %}{% else %}true{% endif %}
 
 permissions:
   contents: read
-
+{% if pages %}  pages: read
+{% endif %}
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -29,10 +31,35 @@ jobs:
           version: 24.x
           js_folder: .
       - run: pnpm install
-      - run: pnpm build
-      - run: pnpm check
+{% if pages %}      - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+{% endif %}      - run: pnpm build
+{% if pages %}        env:
+          PAGES_BASE_PATH: {% raw %}${{ steps.pages.outputs.base_path }}{% endraw %}
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: build
+{% endif %}      - run: pnpm check
       - run: pnpm lint
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
         env:
           CI: '1'
+{% if pages %}
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: {% raw %}${{ steps.deployment.outputs.page_url }}{% endraw %}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment
+{% endif -%}
