@@ -3,7 +3,6 @@ _answers_file: .copier-answers.yaml
 _exclude:
     - name-slug.jinja
     - module-slug.jinja
-    - native-wheel-matrix.yaml.jinja
 
 project_name:
     type: str
