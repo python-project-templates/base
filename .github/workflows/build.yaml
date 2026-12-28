@@ -74,7 +74,7 @@ jobs:
           printf 'fn main() {\n    println!("Hello, world!");\n}\n' > src/main.rs
 
       - name: Setup Python
-        uses: actions-ext/python/setup@fb98dab1f2c7df3a66fa52c2bdf5525ec28b2c4e
+        uses: actions-ext/python/setup@bf990e4d74d241214e633019febd122150d7d679
         with:
           version: '3.11'
 
@@ -91,7 +91,7 @@ jobs:
         if: matrix.template == 'cpp' || matrix.template == 'cpp-capi' || matrix.template == 'cppjswasm' || matrix.template == 'cppjswasm-capi'
 
       - name: Setup Node.js
-        uses: actions-ext/node/setup@a5bad9410656f6e9bc4f506269d33e827d0e8b58
+        uses: actions-ext/node/setup@90184f27636e3c5b8c420cdf97471ff7749166dc
         with:
           version: 24.x
           pnpm_version: 11.11.0
@@ -99,7 +99,7 @@ jobs:
         if: matrix.template == 'js' || matrix.template == 'jupyter' || matrix.template == 'cppjswasm' || matrix.template == 'cppjswasm-capi' || matrix.template == 'rustjswasm' || matrix.template == 'uitk-svelte' || matrix.template == 'uitk-webawesome' || matrix.template == 'site-react' || matrix.template == 'site-sveltekit' || matrix.template == 'site-webawesome'
 
       - name: Setup Rust
-        uses: actions-ext/rust/setup@af6343171cd1a86c4183da96de7eb96e15599662
+        uses: actions-ext/rust/setup@fa33eede545587d3aaf9b68e82676abdea64dcde
         if: matrix.template == 'rust' || matrix.template == 'rust-capi' || matrix.template == 'rustjswasm'
 
       - name: Install JavaScript dependencies
