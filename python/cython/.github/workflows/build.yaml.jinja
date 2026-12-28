@@ -20,11 +20,13 @@ concurrency:
 
 permissions:
   contents: read
-  checks: write
-  pull-requests: write
 
 jobs:
   build:
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     name: build ({% raw %}${{ matrix.platform }}-${{ matrix.python.version }}{% endraw %})
     runs-on: {% raw %}${{ matrix.platform }}{% endraw %}
     strategy:
