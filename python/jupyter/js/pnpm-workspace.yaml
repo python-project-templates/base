@@ -5,4 +5,3 @@ allowBuilds:
 
 overrides:
   cross-spawn@7: "^7.1.2"
-  webpack: "5.76.1"
