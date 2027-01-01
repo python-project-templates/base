@@ -74,7 +74,7 @@ jobs:
           printf 'fn main() {\n    println!("Hello, world!");\n}\n' > src/main.rs
 
       - name: Setup Python
-        uses: actions-ext/python/setup@bf990e4d74d241214e633019febd122150d7d679
+        uses: actions-ext/python/setup@4a303a634e964a99feaca37806f9eac152ebcfaf
         with:
           version: '3.11'
 
